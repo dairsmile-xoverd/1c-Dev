@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta
+      name="description"
+      content="Разработка, доработка и поддержка 1С. Обсудим задачу и предложим решение."
+    />
+    <title>1С-разработка — решения для вашего бизнеса</title>
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Разработка и доработка 1С для бизнеса" />
+    <meta
+      property="og:description"
+      content="Автоматизация процессов, интеграции и поддержка 1С. Опишите задачу и получите ответ."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #17251f;
+        --muted: #66736c;
+        --green: #b7ef72;
+        --dark: #19372d;
+        --paper: #f6f7f4;
+        --line: #e4e9e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'DM Sans', sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 48px));
+        margin: auto;
+      }
+      .nav {
+        height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font: 800 21px Manrope;
+        letter-spacing: -1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-mark {
+        background: var(--green);
+        height: 34px;
+        width: 34px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        color: #58665e;
+        font-size: 14px;
+      }
+      .nav-cta {
+        font-size: 14px;
+        font-weight: 700;
+        border-bottom: 1px solid #87978c;
+        padding-bottom: 5px;
+      }
+      .hero {
+        padding: 64px 0 90px;
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        gap: 68px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #65776b;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        font-size: 11px;
+      }
+      .eyebrow:before {
+        content: '';
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        background: #7acb4c;
+      }
+      .hero h1 {
+        font: 700 clamp(46px, 6vw, 76px)/1.07 Manrope;
+        letter-spacing: -4px;
+        margin: 22px 0;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: #6c9e45;
+      }
+      .lead {
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 510px;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-top: 31px;
+      }
+      .button {
+        border: 0;
+        background: var(--dark);
+        color: white;
+        border-radius: 10px;
+        padding: 16px 22px;
+        font: 700 14px 'DM Sans';
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .button:hover {
+        background: #285443;
+        transform: translateY(-2px);
+      }
+      .text-link {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .hero-note {
+        font-size: 12px;
+        color: #7e8982;
+        margin-top: 28px;
+      }
+      .hero-art {
+        background: #e8eee5;
+        border-radius: 26px;
+        min-height: 450px;
+        position: relative;
+        overflow: hidden;
+        padding: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .orb {
+        position: absolute;
+        width: 310px;
+        height: 310px;
+        border-radius: 50%;
+        background: #d2edb7;
+        right: -84px;
+        top: -105px;
+      }
+      .dashboard {
+        z-index: 1;
+        background: #fff;
+        border: 1px solid #edf0ec;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 410px;
+        box-shadow: 0 25px 65px #263e2a1c;
+        padding: 23px;
+      }
+      .dash-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .dash-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: #eef8e6;
+        display: grid;
+        place-items: center;
+        color: #63923e;
+      }
+      .dash-label {
+        color: #8b968e;
+        font-size: 11px;
+        margin-top: 25px;
+      }
+      .dash-value {
+        font: 700 30px Manrope;
+        margin-top: 5px;
+      }
+      .dash-bars {
+        height: 115px;
+        margin-top: 20px;
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        border-bottom: 1px solid #edf0ec;
+        padding: 0 8px;
+      }
+      .dash-bars i {
+        display: block;
+        flex: 1;
+        background: #b7ef72;
+        border-radius: 5px 5px 0 0;
+      }
+      .dash-bars i:nth-child(3n) {
+        background: #d9e8d0;
+      }
+      .dash-bottom {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 17px;
+        color: #737f77;
+        font-size: 11px;
+      }
+      .float-card {
+        position: absolute;
+        z-index: 2;
+        bottom: 44px;
+        left: 8px;
+        background: var(--dark);
+        color: white;
+        padding: 15px 19px;
+        border-radius: 13px;
+        font-size: 12px;
+        box-shadow: 0 10px 24px #19372d30;
+      }
+      .float-card b {
+        display: block;
+        color: var(--green);
+        font: 700 19px Manrope;
+        margin-bottom: 3px;
+      }
+      .services {
+        padding: 86px 0;
+        background: white;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+      .section-head h2,
+      .form-intro h2 {
+        font: 700 40px/1.12 Manrope;
+        letter-spacing: -1.6px;
+        margin: 13px 0;
+      }
+      .section-head p {
+        max-width: 320px;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        padding: 27px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        min-height: 205px;
+      }
+      .card-num {
+        color: #81a16c;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .card h3 {
+        font: 700 19px Manrope;
+        margin: 27px 0 9px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .process {
+        padding: 85px 0;
+      }
+      .process-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 38px;
+      }
+      .step {
+        border-top: 1px solid #cad4ca;
+        padding-top: 17px;
+      }
+      .step b {
+        color: #78a24f;
+        font-size: 12px;
+      }
+      .step h3 {
+        font: 700 17px Manrope;
+        margin: 18px 0 8px;
+      }
+      .step p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .contact {
+        background: #eaf0e7;
+        padding: 82px 0;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 90px;
+        align-items: start;
+      }
+      .form-intro p {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 15px;
+        max-width: 400px;
+      }
+      .contact-hint {
+        margin-top: 30px;
+        font-size: 13px;
+        color: #78837b;
+      }
+      .form {
+        background: white;
+        border-radius: 17px;
+        padding: 28px;
+        display: grid;
+        gap: 15px;
+      }
+      .form label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #45534a;
+      }
+      .form-group {
+        font-size: 12px;
+        font-weight: 700;
+        color: #45534a;
+      }
+      .form-group small {
+        display: block;
+        margin-top: 7px;
+        color: #849087;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+      .required-mark {
+        margin-left: 3px;
+        color: #b43d32;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .required-mark[hidden] {
+        display: none;
+      }
+      .form input,
+      .form textarea,
+      .form select {
+        display: block;
+        width: 100%;
+        margin-top: 7px;
+        padding: 13px 14px;
+        border: 1px solid #e1e7df;
+        border-radius: 9px;
+        background: #fbfcfa;
+        font: 14px 'DM Sans';
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      }
+      .form input[type='hidden'] {
+        display: none;
+      }
+      .form select {
+        appearance: none;
+        padding-right: 42px;
+      }
+      .form select:hover,
+      .form input[type='file']:hover {
+        border-color: #b7c8ae;
+        background-color: #fff;
+      }
+      .form select option {
+        background: #fff;
+        color: var(--ink);
+      }
+      .select-wrap {
+        position: relative;
+        display: block;
+        margin-top: 7px;
+      }
+      .select-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #e1e7df;
+        border-radius: 9px;
+        background: #fbfcfa;
+        color: var(--ink);
+        font: 14px 'DM Sans', sans-serif;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      }
+      .select-trigger:hover,
+      .select-trigger[aria-expanded='true'] {
+        border-color: #b7c8ae;
+        background: #fff;
+      }
+      .select-trigger:focus-visible {
+        outline: none;
+        border-color: #8ebc67;
+        box-shadow: 0 0 0 3px #b7ef7233;
+      }
+      .select-trigger[aria-invalid='true'] {
+        border-color: #a13d32;
+        box-shadow: 0 0 0 3px #a13d321a;
+      }
+      .select-chevron {
+        width: 8px;
+        height: 8px;
+        flex: none;
+        border-right: 1.7px solid #66736c;
+        border-bottom: 1.7px solid #66736c;
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.18s ease;
+      }
+      .select-trigger[aria-expanded='true'] .select-chevron {
+        transform: rotate(225deg) translate(-1px, -1px);
+      }
+      .select-menu {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 7px);
+        left: 0;
+        right: 0;
+        padding: 6px;
+        border: 1px solid #e1e7df;
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 12px 30px #19372d1c;
+      }
+      .select-menu[hidden] {
+        display: none;
+      }
+      .select-option {
+        padding: 10px 12px;
+        border-radius: 7px;
+        color: #45534a;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+      .select-option:hover,
+      .select-option:focus-visible {
+        background: #f1f6ed;
+        color: var(--dark);
+      }
+      .select-option[aria-selected='true'] {
+        background: #eaf3e4;
+        color: var(--dark);
+        font-weight: 700;
+      }
+      .form input[type='file'] {
+        padding: 8px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .form input[type='file']::file-selector-button {
+        margin-right: 12px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--dark);
+        color: #fff;
+        font: 600 13px 'DM Sans', sans-serif;
+        cursor: pointer;
+        transition: background-color 0.18s ease, transform 0.18s ease;
+      }
+      .form input[type='file']::file-selector-button:hover {
+        background: #285443;
+      }
+      .form input:focus,
+      .form textarea:focus,
+      .form select:focus {
+        border-color: #8ebc67;
+        box-shadow: 0 0 0 3px #b7ef7233;
+      }
+      .form input[type='file']:focus-visible {
+        outline: 3px solid #b7ef7280;
+        outline-offset: 2px;
+      }
+      .form textarea {
+        height: 112px;
+        resize: vertical;
+      }
+      .form-footer {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .form-footer small {
+        font-size: 11px;
+        line-height: 1.4;
+        color: #849087;
+      }
+      .form-status {
+        font-size: 13px;
+        color: #386b31;
+        min-height: 17px;
+      }
+      .footer {
+        padding: 24px 0;
+        display: flex;
+        justify-content: space-between;
+        color: #738078;
+        font-size: 12px;
+      }
+      .footer .brand {
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .footer .brand-mark {
+        width: 27px;
+        height: 27px;
+        font-size: 14px;
+      }
+      .button {
+        font-family: inherit;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+      .form-footer .button {
+        flex: none;
+      }
+      .form-status {
+        line-height: 1.5;
+      }
+      .trap {
+        position: absolute !important;
+        left: -10000px !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+      }
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding-top: 45px;
+        }
+        .hero-art {
+          min-height: 380px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          min-height: 0;
+        }
+        .card h3 {
+          margin-top: 17px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .process-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head p {
+          margin-top: 10px;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 500px) {
+        .wrap {
+          width: min(100% - 32px, 1160px);
+        }
+        .nav {
+          height: 68px;
+        }
+        .nav-cta {
+          font-size: 12px;
+        }
+        .hero h1 {
+          letter-spacing: -2.7px;
+          font-size: 48px;
+        }
+        .hero {
+          padding-bottom: 65px;
+        }
+        .hero-art {
+          padding: 20px;
+          min-height: 330px;
+        }
+        .dashboard {
+          padding: 17px;
+        }
+        .float-card {
+          left: 0;
+          bottom: 23px;
+        }
+        .services,
+        .process,
+        .contact {
+          padding: 63px 0;
+        }
+        .section-head h2,
+        .form-intro h2 {
+          font-size: 34px;
+        }
+        .process-row {
+          gap: 12px;
+        }
+        .form {
+          padding: 20px;
+        }
+        .form-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .footer {
+          gap: 14px;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a class="brand" href="#top"
+        ><span class="brand-mark">1C</span> Разработка</a
+      >
+      <nav class="nav-links">
+        <a href="#services">Услуги</a><a href="#process">Как работаю</a
+        ><a href="#contact">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Обсудить задачу ↗</a>
+    </header>
+    <main id="top">
+      <section class="wrap hero">
+        <div>
+          <div class="eyebrow">Разработка и автоматизация 1С</div>
+          <h1>1С, которая<br />работает <em>на вас</em></h1>
+          <p class="lead">
+            Дорабатываю 1С под реальные процессы бизнеса: убираю рутину,
+            настраиваю обмены и помогаю системе работать так, как нужно вашей
+            команде.
+          </p>
+          <div class="actions">
+            <a class="button" href="#contact">Расскажите о задаче&nbsp; ↗</a
+            ><a class="text-link" href="#services">Чем могу помочь ↓</a>
+          </div>
+          <div class="hero-note">От первого разбора до запуска и поддержки</div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"></div>
+          <div class="dashboard">
+            <div class="dash-top">
+              <span>Рабочее пространство</span><span class="dash-icon">↗</span>
+            </div>
+            <div class="dash-label">Операции автоматизированы</div>
+            <div class="dash-value">
+              − 12 ч
+              <span style="font-size: 13px; color: #849087; font-weight: 500"
+                >в неделю</span
+              >
+            </div>
+            <div class="dash-bars">
+              <i style="height: 30%"></i><i style="height: 48%"></i
+              ><i style="height: 38%"></i><i style="height: 62%"></i
+              ><i style="height: 51%"></i><i style="height: 77%"></i
+              ><i style="height: 67%"></i><i style="height: 94%"></i>
+            </div>
+            <div class="dash-bottom">
+              <span>Рутинные операции</span><span>Автоматизация ↑</span>
+            </div>
+          </div>
+          <div class="float-card">
+            <b>1С под ваши процессы</b>Понятно. Надёжно. По делу.
+          </div>
+        </div>
+      </section>
+      <section class="services" id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Что я делаю</div>
+              <h2>Помогаю 1С<br />приносить пользу</h2>
+            </div>
+            <p>
+              Подключаюсь к конкретной задаче и довожу её до результата, который
+              можно использовать в работе.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="card-num">01 / Доработка</span>
+              <h3>Развитие конфигураций</h3>
+              <p>
+                Новые отчёты, печатные формы, документы и функции в типовых и
+                нетиповых решениях.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-num">02 / Интеграции</span>
+              <h3>Обмен данными</h3>
+              <p>
+                Настраиваю обмены между 1С, сайтами, CRM, маркетплейсами и
+                другими сервисами.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-num">03 / Поддержка</span>
+              <h3>Разбор и оптимизация</h3>
+              <p>
+                Ищу причины ошибок и медленной работы, исправляю проблемы и
+                помогаю команде.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="process" id="process">
+        <div class="wrap">
+          <div class="eyebrow">Прозрачный процесс</div>
+          <h2
+            class="section-head"
+            style="
+              font: 700 40px Manrope;
+              letter-spacing: -1.6px;
+              margin: 13px 0;
+            "
+          >
+            От задачи к работающему решению
+          </h2>
+          <div class="process-row">
+            <div class="step">
+              <b>ШАГ 01</b>
+              <h3>Знакомимся</h3>
+              <p>Вы описываете задачу и текущую ситуацию.</p>
+            </div>
+            <div class="step">
+              <b>ШАГ 02</b>
+              <h3>Разбираюсь</h3>
+              <p>Уточняю детали, предлагаю способ решения и оценку.</p>
+            </div>
+            <div class="step">
+              <b>ШАГ 03</b>
+              <h3>Разрабатываю</h3>
+              <p>Делаю доработку и согласую результат с вами.</p>
+            </div>
+            <div class="step">
+              <b>ШАГ 04</b>
+              <h3>Запускаем</h3>
+              <p>Помогаю внедрить решение и отвечаю на вопросы.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="contact" id="contact">
+        <div class="wrap contact-grid">
+          <div class="form-intro">
+            <div class="eyebrow">Первый шаг</div>
+            <h2>Опишите задачу —<br />обсудим решение</h2>
+            <p>
+              Расскажите, что нужно сделать в 1С, и оставьте номер телефона. Я
+              свяжусь с вами, уточню детали и предложу следующие шаги.
+            </p>
+            <div class="contact-hint">
+              Можно описать задачу своими словами — готовое ТЗ не обязательно.
+            </div>
+          </div>
+          <form class="form" id="lead-form">
+            <label
+              >Как к вам обращаться<span class="required-mark" aria-hidden="true">*</span><input
+                name="name"
+                placeholder="Ваше имя"
+                required
+                maxlength="100"
+                autocomplete="name" /></label
+            ><label
+              >Номер телефона<span id="phone-required-mark" class="required-mark" aria-hidden="true">*</span><input
+                name="phone"
+                placeholder="+7 (___) ___-__-__"
+                maxlength="50"
+                autocomplete="tel"
+                type="tel"
+                inputmode="tel"
+                aria-describedby="phone-hint"
+              /><small id="phone-hint"
+                >Введите 11 цифр российского номера, начиная с 7 или 8. Для Telegram или MAX можно указать ник или ссылку вместо номера.</small
+              ></label
+            ><div class="form-group">
+              <span id="contact-method-label">Как с вами связаться?</span><span class="required-mark" aria-hidden="true">*</span>
+              <span class="select-wrap">
+                <input type="hidden" name="contact_method" id="contact-method" />
+                <button
+                  type="button"
+                  class="select-trigger"
+                  id="contact-method-trigger"
+                  role="combobox"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="contact-method-list"
+                  aria-labelledby="contact-method-label contact-method-value"
+                  aria-describedby="contact-method-hint"
+                  aria-required="true"
+                ><span id="contact-method-value">Выберите способ связи</span><span class="select-chevron" aria-hidden="true"></span></button>
+                <div class="select-menu" id="contact-method-list" role="listbox" aria-labelledby="contact-method-label" hidden>
+                  <div class="select-option" role="option" tabindex="-1" data-value="phone" aria-selected="false">Звонок на номер</div>
+                  <div class="select-option" role="option" tabindex="-1" data-value="whatsapp" aria-selected="false">WhatsApp</div>
+                  <div class="select-option" role="option" tabindex="-1" data-value="telegram" aria-selected="false">Telegram</div>
+                  <div class="select-option" role="option" tabindex="-1" data-value="max" aria-selected="false">MAX</div>
+                </div>
+              </span><small id="contact-method-hint"
+                >Свяжусь с вами по указанному номеру телефона.</small
+              ></div
+            ><label id="messenger-contact-field" hidden
+              >Ник или ссылка на профиль<span id="messenger-contact-required-mark" class="required-mark" aria-hidden="true" hidden>*</span><input
+                name="messenger_contact"
+                placeholder="Например, @username или ссылка"
+                maxlength="200"
+                autocomplete="off"
+              /><small>Если не оставляете номер, укажите ник или ссылку для связи.</small></label
+            ><label class="trap" aria-hidden="true"
+              >Оставьте поле пустым<input
+                name="company"
+                tabindex="-1"
+                autocomplete="off" /></label
+            ><label
+              >Что нужно сделать?<span class="required-mark" aria-hidden="true">*</span><textarea
+                name="task"
+                placeholder="Расскажите, что нужно сделать и в какой конфигурации 1С вы работаете (например, УТ, БП или ЗУП и её версия). Опишите, как процесс устроен сейчас, что должно измениться и какой результат вы хотите получить. Если возникла ошибка, укажите её текст и действия, после которых она появляется."
+                required
+                maxlength="4000"
+              ></textarea>
+            </label>
+            <label
+              >Фотографии (необязательно)<input
+                name="photos"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                aria-describedby="photos-hint"
+              /><small id="photos-hint"
+                >До 5 изображений JPG, PNG или WebP, до 8 МБ каждое.</small
+              ></label
+            >
+            <div class="form-footer">
+              <button class="button" type="submit">
+                Отправить заявку&nbsp; ↗</button
+              ><small
+                >Нажимая кнопку, вы соглашаетесь на обработку данных для ответа
+                на заявку.</small
+              >
+            </div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="#top"
+        ><span class="brand-mark">1C</span> Разработка</a
+      ><span>Индивидуальная разработка и поддержка 1С</span
+      ><a href="#contact">Оставить заявку ↗</a>
+    </footer>
+    <script>
+      const form = document.querySelector('#lead-form')
+      const contactMethod = form.elements.contact_method
+      const contactMethodTrigger = document.querySelector('#contact-method-trigger')
+      const contactMethodMenu = document.querySelector('#contact-method-list')
+      const contactMethodValue = document.querySelector('#contact-method-value')
+      const contactMethodOptions = [...contactMethodMenu.querySelectorAll('[role="option"]')]
+      const messengerContactField = document.querySelector('#messenger-contact-field')
+      const phoneInput = form.elements.phone
+      const messengerContactInput = form.elements.messenger_contact
+      const phoneHint = document.querySelector('#phone-hint')
+      const phoneRequiredMark = document.querySelector('#phone-required-mark')
+      const messengerContactRequiredMark = document.querySelector('#messenger-contact-required-mark')
+
+      function updateMessengerContactVisibility() {
+        messengerContactField.hidden = contactMethod.value !== 'telegram'
+      }
+
+      function updatePhoneRequirement() {
+        const hasMessengerContact =
+          contactMethod.value === 'telegram' && messengerContactInput.value.trim()
+        phoneInput.required = !hasMessengerContact
+        phoneRequiredMark.hidden = !phoneInput.required
+        messengerContactRequiredMark.hidden =
+          !(contactMethod.value === 'telegram' && !phoneInput.value.trim())
+        phoneHint.textContent = hasMessengerContact
+          ? 'Номер можно не указывать: свяжусь с вами по нику или ссылке.'
+          : 'Для звонка, WhatsApp и MAX нужен телефон. Для Telegram можно указать телефон или ник/ссылку.'
+      }
+
+      function closeContactMethodMenu(returnFocus = false) {
+        contactMethodMenu.hidden = true
+        contactMethodTrigger.setAttribute('aria-expanded', 'false')
+        if (returnFocus) contactMethodTrigger.focus()
+      }
+
+      function openContactMethodMenu(focusIndex = 0) {
+        contactMethodMenu.hidden = false
+        contactMethodTrigger.setAttribute('aria-expanded', 'true')
+        const selectedIndex = contactMethodOptions.findIndex(
+          (option) => option.dataset.value === contactMethod.value,
+        )
+        const index = selectedIndex >= 0 ? selectedIndex : focusIndex
+        contactMethodOptions[index].focus()
+      }
+
+      function chooseContactMethod(option) {
+        contactMethod.value = option.dataset.value
+        contactMethodValue.textContent = option.textContent
+        contactMethodTrigger.setAttribute('aria-invalid', 'false')
+        contactMethodOptions.forEach((item) =>
+          item.setAttribute('aria-selected', String(item === option)),
+        )
+        closeContactMethodMenu(true)
+        updateMessengerContactVisibility()
+        updatePhoneRequirement()
+      }
+
+      function moveContactMethodFocus(currentOption, direction) {
+        const currentIndex = contactMethodOptions.indexOf(currentOption)
+        const nextIndex = (currentIndex + direction + contactMethodOptions.length) % contactMethodOptions.length
+        contactMethodOptions[nextIndex].focus()
+      }
+
+      contactMethodTrigger.addEventListener('click', () => {
+        if (contactMethodTrigger.getAttribute('aria-expanded') === 'true') {
+          closeContactMethodMenu()
+        } else {
+          openContactMethodMenu()
+        }
+      })
+
+      contactMethodTrigger.addEventListener('keydown', (event) => {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+          event.preventDefault()
+          if (contactMethodTrigger.getAttribute('aria-expanded') !== 'true') {
+            openContactMethodMenu(event.key === 'ArrowUp' ? contactMethodOptions.length - 1 : 0)
+          } else if (event.key === 'ArrowDown') {
+            contactMethodOptions[0].focus()
+          } else if (event.key === 'ArrowUp') {
+            contactMethodOptions.at(-1).focus()
+          }
+        } else if (event.key === 'Escape') {
+          closeContactMethodMenu()
+        }
+      })
+
+      contactMethodOptions.forEach((option) => {
+        option.addEventListener('click', (event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          chooseContactMethod(option)
+        })
+        option.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault()
+            moveContactMethodFocus(option, 1)
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault()
+            moveContactMethodFocus(option, -1)
+          } else if (event.key === 'Home') {
+            event.preventDefault()
+            contactMethodOptions[0].focus()
+          } else if (event.key === 'End') {
+            event.preventDefault()
+            contactMethodOptions.at(-1).focus()
+          } else if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            chooseContactMethod(option)
+          } else if (event.key === 'Escape') {
+            event.preventDefault()
+            closeContactMethodMenu(true)
+          } else if (event.key === 'Tab') {
+            closeContactMethodMenu()
+          }
+        })
+      })
+
+      messengerContactInput.addEventListener('input', updatePhoneRequirement)
+      phoneInput.addEventListener('input', updatePhoneRequirement)
+
+      document.addEventListener('click', (event) => {
+        if (!contactMethodTrigger.parentElement.contains(event.target)) {
+          closeContactMethodMenu()
+        }
+      })
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const button = form.querySelector('button[type="submit"]')
+        const status = form.querySelector('.form-status')
+        const phone = phoneInput
+        const photos = form.elements.photos.files
+        const digits = phone.value.replace(/\D/g, '')
+        if (phone.value.trim() && (digits.length !== 11 || !['7', '8'].includes(digits[0]))) {
+          phone.setCustomValidity(
+            'Введите 11 цифр российского номера, начиная с 7 или 8.',
+          )
+          phone.reportValidity()
+          phone.addEventListener('input', () => phone.setCustomValidity(''), {
+            once: true,
+          })
+          return
+        }
+        if (!contactMethod.value) {
+          contactMethodTrigger.setAttribute('aria-invalid', 'true')
+          contactMethodTrigger.focus()
+          status.textContent = 'Выберите способ обратной связи.'
+          status.style.color = '#a13d32'
+          return
+        }
+        if (photos.length > 5) {
+          status.textContent = 'Можно прикрепить не более 5 изображений.'
+          status.style.color = '#a13d32'
+          return
+        }
+        if ([...photos].some((photo) => photo.size > 8 * 1024 * 1024)) {
+          status.textContent = 'Размер одного изображения не должен превышать 8 МБ.'
+          status.style.color = '#a13d32'
+          return
+        }
+        button.disabled = true
+        button.textContent = 'Отправляем…'
+        status.textContent = ''
+        try {
+          const response = await fetch('/api/lead', {
+            method: 'POST',
+            body: new FormData(form),
+          })
+          const result = await response.json()
+          if (!response.ok)
+            throw new Error(result.error || 'Не удалось отправить заявку.')
+          form.reset()
+          contactMethod.value = ''
+          contactMethodValue.textContent = 'Выберите способ связи'
+          contactMethodTrigger.setAttribute('aria-invalid', 'false')
+          contactMethodOptions.forEach((option) => option.setAttribute('aria-selected', 'false'))
+          updateMessengerContactVisibility()
+          updatePhoneRequirement()
+          status.textContent =
+            'Спасибо! Заявка отправлена. Скоро свяжусь с вами.'
+        } catch (error) {
+          status.textContent = error.message
+          status.style.color = '#a13d32'
+        } finally {
+          button.disabled = false
+          button.textContent = 'Отправить заявку ↗'
+        }
+      })
+      updateMessengerContactVisibility()
+      updatePhoneRequirement()
+      </script>
+  </body>
+</html>

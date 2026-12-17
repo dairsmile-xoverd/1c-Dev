@@ -1,0 +1,8 @@
+{
+  "name": "one-c-services-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лендинг услуг разработки и поддержки 1С с заявками в Telegram",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
